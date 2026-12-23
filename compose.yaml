@@ -1,0 +1,31 @@
+services:
+  batch:
+    build: .
+    init: true
+    # Match the Linux/WSL owner instead of publishing root-owned files.
+    user: "${BATCH_UID:-1000}:${BATCH_GID:-1000}"
+    network_mode: none
+    volumes:
+      - type: bind
+        source: ${INPUT_DIR:-./input}
+        target: /data/input
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${OUTPUT_DIR:-./output}
+        target: /data/output
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${CONFIG_FILE:-./config.json}
+        target: /data/config.json
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${FONT_DIR:-./fonts}
+        target: /usr/local/share/fonts/excel-batch
+        read_only: true
+        bind:
+          create_host_path: false

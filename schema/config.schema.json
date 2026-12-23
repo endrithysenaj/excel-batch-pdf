@@ -1,0 +1,190 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Excel Batch PDF configuration (v1.1)",
+  "description": "Configuration for local, non-destructive workbook editing and worksheet PDF export. CLI validation additionally checks cell bounds, fields, workbook contents, and output collisions.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {"type": "string", "minLength": 1},
+    "cell_updates": {
+      "type": "array",
+      "default": [],
+      "items": {"$ref": "#/$defs/update"},
+      "description": "Text operations. All locators see the original workbook; updating the same destination twice is not allowed."
+    },
+    "export_pdfs": {"type": "boolean", "default": true},
+    "save_modified_workbooks": {"type": "boolean", "default": true},
+    "pdf_filename": {
+      "$ref": "#/$defs/pdfFilename",
+      "description": "Defaults to {workbook}_{sheet}.pdf when omitted."
+    },
+    "output_layout": {
+      "type": "string",
+      "enum": ["mirror", "flat", "by_workbook"],
+      "default": "mirror"
+    },
+    "variables": {
+      "type": "object",
+      "propertyNames": {"$ref": "#/$defs/fieldName"},
+      "additionalProperties": {"type": "string"},
+      "default": {}
+    },
+    "file_selection": {"$ref": "#/$defs/fileSelection"},
+    "sheet_selection": {"$ref": "#/$defs/selection"},
+    "included_sheet_markers": {
+      "type": "array", "minItems": 1, "uniqueItems": true,
+      "items": {"type": "string", "minLength": 1},
+      "description": "Legacy literal, case-insensitive substring allow-list. Combines with sheet_selection."
+    },
+    "include_hidden_sheets": {"type": "boolean", "default": false},
+    "resolve_merged_cells": {"type": "boolean", "default": false},
+    "use_cached_formula_names": {"type": "boolean", "default": false},
+    "pdf_timeout_seconds": {"type": "integer", "minimum": 1, "maximum": 3600, "default": 180},
+    "font_check": {"type": "string", "enum": ["warn", "strict", "off"], "default": "warn"},
+    "pdf_export": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "lossless_images": {"type": "boolean", "default": true},
+        "embed_standard_fonts": {"type": "boolean", "default": true},
+        "export_form_fields": {"type": "boolean", "default": false}
+      }
+    }
+  },
+  "allOf": [
+    {
+      "not": {
+        "required": ["export_pdfs", "save_modified_workbooks"],
+        "properties": {"export_pdfs": {"const": false}, "save_modified_workbooks": {"const": false}}
+      }
+    },
+    {
+      "if": {"required": ["export_pdfs"], "properties": {"export_pdfs": {"const": false}}},
+      "then": {"required": ["cell_updates"], "properties": {"cell_updates": {"minItems": 1}}}
+    }
+  ],
+  "$defs": {
+    "cell": {"type": "string", "pattern": "^\\s*\\$?[A-Za-z]{1,3}\\$?[1-9][0-9]{0,6}\\s*$"},
+    "fieldName": {
+      "type": "string",
+      "pattern": "^[A-Za-z_][A-Za-z_0-9]*$",
+      "not": {"enum": ["value", "sheet", "workbook", "relative_dir"]}
+    },
+    "patterns": {"type": "array", "items": {"type": "string", "minLength": 1}, "default": []},
+    "selection": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "include": {"$ref": "#/$defs/patterns"},
+        "exclude": {"$ref": "#/$defs/patterns"},
+        "case_sensitive": {"type": "boolean", "default": false}
+      },
+      "description": "Glob patterns. Includes are ORed, excludes win. An empty include list means all."
+    },
+    "fileSelection": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "include": {"$ref": "#/$defs/patterns"},
+        "exclude": {"$ref": "#/$defs/patterns"},
+        "case_sensitive": {"type": "boolean", "default": false},
+        "recursive": {"type": "boolean", "default": true},
+        "unsupported": {"type": "string", "enum": ["error", "skip"], "default": "error"}
+      }
+    },
+    "update": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "cell": {"$ref": "#/$defs/cell"},
+        "find": {"type": "string", "minLength": 1},
+        "match": {"type": "string", "enum": ["exact", "starts_with", "contains"], "default": "exact"},
+        "target": {"type": "string", "enum": ["same", "right", "left", "above", "below"], "default": "same"},
+        "offset": {
+          "type": "object", "additionalProperties": false,
+          "properties": {
+            "rows": {"type": "integer", "minimum": -1048575, "maximum": 1048575, "default": 0},
+            "columns": {"type": "integer", "minimum": -16383, "maximum": 16383, "default": 0}
+          }
+        },
+        "occurrence": {"type": "string", "enum": ["one", "all"], "default": "one"},
+        "required": {"type": "boolean", "default": true},
+        "append": {"type": "string", "minLength": 1},
+        "prepend": {"type": "string", "minLength": 1},
+        "replace": {"type": "string"},
+        "substitute": {
+          "type": "object", "additionalProperties": false, "required": ["old", "new"],
+          "properties": {"old": {"type": "string", "minLength": 1}, "new": {"type": "string"}}
+        },
+        "sheets": {"$ref": "#/$defs/selection"},
+        "expand_variables": {"type": "boolean", "default": false}
+      },
+      "allOf": [
+        {"oneOf": [
+          {
+            "required": ["cell"],
+            "not": {"anyOf": [
+              {"required": ["find"]}, {"required": ["match"]}, {"required": ["target"]},
+              {"required": ["offset"]}, {"required": ["occurrence"]}
+            ]}
+          },
+          {"required": ["find"], "not": {"required": ["cell"]}}
+        ]},
+        {"oneOf": [
+          {"required": ["append"]}, {"required": ["replace"]},
+          {"required": ["prepend"]}, {"required": ["substitute"]}
+        ]},
+        {"not": {"required": ["target", "offset"]}}
+      ]
+    },
+    "namingCell": {
+      "oneOf": [
+        {"$ref": "#/$defs/cell"},
+        {
+          "type": "object", "additionalProperties": false,
+          "required": ["cell"],
+          "properties": {
+            "cell": {"$ref": "#/$defs/cell"},
+            "sheet": {"type": ["string", "null"], "minLength": 1}
+          }
+        }
+      ]
+    },
+    "pdfFilename": {
+      "oneOf": [
+        {
+          "type": "object", "additionalProperties": false,
+          "required": ["cell", "template"],
+          "properties": {
+            "mode": {"const": "cell"},
+            "cell": {"$ref": "#/$defs/cell"},
+            "template": {"type": "string", "minLength": 1},
+            "sheet": {"type": ["string", "null"], "minLength": 1}
+          }
+        },
+        {
+          "type": "object", "additionalProperties": false,
+          "properties": {
+            "mode": {"const": "template"},
+            "template": {"type": "string", "minLength": 1, "default": "{workbook}_{sheet}.pdf"},
+            "fields": {
+              "type": "object", "propertyNames": {"$ref": "#/$defs/fieldName"},
+              "additionalProperties": {"$ref": "#/$defs/namingCell"}
+            }
+          }
+        },
+        {
+          "type": "object", "additionalProperties": false,
+          "required": ["mode"],
+          "properties": {
+            "mode": {"const": "workbook_sheet"},
+            "insert_after": {"oneOf": [
+              {"type": "string", "minLength": 1},
+              {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}}
+            ]},
+            "sheet_separator": {"type": "string"},
+            "tag_by_keyword": {"type": "object", "additionalProperties": {"type": "string", "minLength": 1}}
+          }
+        }
+      ]
+    }
+  }
+}

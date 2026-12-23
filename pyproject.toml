@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "excel-batch-pdf"
+dynamic = ["version", "dependencies"]
+description = "Configuration-driven, non-destructive Excel batch editing and per-worksheet PDF export."
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE"]
+keywords = ["excel", "xlsx", "pdf", "libreoffice", "automation", "batch", "cli"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: End Users/Desktop",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Office/Business",
+    "Topic :: Utilities",
+]
+
+[project.optional-dependencies]
+dev = ["jsonschema>=4.22,<5", "build>=1,<2"]
+
+[project.scripts]
+excel-batch-pdf = "excel_batch.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["excel_batch*"]
+
+[tool.setuptools.dynamic]
+version = {attr = "excel_batch.__version__"}
+dependencies = {file = ["requirements.txt"]}

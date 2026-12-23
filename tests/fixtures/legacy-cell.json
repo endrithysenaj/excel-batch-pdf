@@ -1,0 +1,21 @@
+{
+  "cell_updates": [
+    {
+      "cell": "B2",
+      "append": " - Updated"
+    },
+    {
+      "cell": "B4",
+      "append": " / Reviewed"
+    }
+  ],
+  "pdf_filename": {
+    "cell": "B1",
+    "template": "Report_{value}.pdf",
+    "sheet": null
+  },
+  "include_hidden_sheets": false,
+  "save_modified_workbooks": true,
+  "use_cached_formula_names": false,
+  "pdf_timeout_seconds": 180
+}

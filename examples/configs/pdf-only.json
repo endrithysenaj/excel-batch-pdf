@@ -1,0 +1,10 @@
+{
+  "$schema": "../../schema/config.schema.json",
+  "cell_updates": [],
+  "export_pdfs": true,
+  "save_modified_workbooks": false,
+  "sheet_selection": {"exclude": ["*Lookup*", "*Template*"]},
+  "pdf_filename": {"mode": "template", "template": "{workbook}_{sheet}.pdf"},
+  "output_layout": "mirror",
+  "font_check": "warn"
+}

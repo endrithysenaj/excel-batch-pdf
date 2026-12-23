@@ -1,0 +1,56 @@
+# Local job configuration and environment
+.env
+.env.*
+!.env.example
+/config.json
+/config.*.json
+!/config.example.json
+*.local.json
+/private/
+
+# All user inputs, outputs, temporary staging, and generated demo data
+/input/*
+!/input/.gitkeep
+/output/
+/output-*/
+/demo/
+/generated/
+/fonts/*
+!/fonts/.gitkeep
+.excel-batch-*/
+_excel_batch_manifest.json
+*.log
+# Do not accidentally commit spreadsheets, generated PDFs, or font files.
+*.[xX][lL][sS]
+*.[xX][lL][sS][xX]
+*.[xX][lL][sS][mM]
+*.[xX][lL][sS][bB]
+*.[xX][lL][tT]
+*.[xX][lL][tT][xX]
+*.[xX][lL][tT][mM]
+*.[oO][dD][sS]
+*.[pP][dD][fF]
+*.[tT][tT][fF]
+*.[oO][tT][fF]
+*.[tT][tT][cC]
+*.zip
+~$*
+.~lock.*
+
+# Python / build / editor artifacts
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.coverage
+htmlcov/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

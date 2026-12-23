@@ -1,0 +1,18 @@
+{
+  "$schema": "../../schema/config.schema.json",
+  "cell_updates": [],
+  "export_pdfs": true,
+  "save_modified_workbooks": false,
+  "included_sheet_markers": ["(East)", "(East Partner)", "(West)"],
+  "pdf_filename": {
+    "mode": "workbook_sheet",
+    "insert_after": ["(%)_", "Export Project Summary_"],
+    "sheet_separator": " _",
+    "tag_by_keyword": {
+      "(East)": "Site-East",
+      "(East Partner)": "Site-East",
+      "(West)": "Site-West"
+    }
+  },
+  "output_layout": "mirror"
+}

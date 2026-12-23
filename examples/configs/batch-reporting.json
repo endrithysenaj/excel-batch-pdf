@@ -1,0 +1,48 @@
+{
+  "$schema": "../../schema/config.schema.json",
+  "variables": {
+    "period": "2030-Q1",
+    "reviewer": "Demo Team"
+  },
+  "file_selection": {
+    "include": ["*.xlsx", "*.xlsm"],
+    "exclude": ["Archive/*", "*/Archive/*"]
+  },
+  "sheet_selection": {
+    "exclude": ["Lookup", "*Template*", "Change Log"]
+  },
+  "cell_updates": [
+    {
+      "find": "Status",
+      "match": "exact",
+      "target": "right",
+      "replace": "Approved - {period}",
+      "expand_variables": true
+    },
+    {
+      "find": "Reviewer",
+      "target": "right",
+      "append": " / {reviewer}",
+      "expand_variables": true,
+      "required": false
+    }
+  ],
+  "pdf_filename": {
+    "mode": "template",
+    "template": "{report_id}_{sheet}_{period}.pdf",
+    "fields": {
+      "report_id": "B1"
+    }
+  },
+  "export_pdfs": true,
+  "save_modified_workbooks": true,
+  "output_layout": "by_workbook",
+  "include_hidden_sheets": false,
+  "resolve_merged_cells": true,
+  "font_check": "warn",
+  "pdf_export": {
+    "lossless_images": true,
+    "embed_standard_fonts": true,
+    "export_form_fields": false
+  }
+}

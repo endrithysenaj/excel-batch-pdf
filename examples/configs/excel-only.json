@@ -1,0 +1,15 @@
+{
+  "$schema": "../../schema/config.schema.json",
+  "export_pdfs": false,
+  "save_modified_workbooks": true,
+  "variables": {"reviewer": "Demo Team"},
+  "sheet_selection": {
+    "include": ["January", "February", "March"],
+    "exclude": ["Lookup"]
+  },
+  "cell_updates": [
+    {"cell": "B2", "substitute": {"old": "In preparation", "new": "Reviewed"}},
+    {"cell": "B4", "prepend": "{reviewer}: ", "expand_variables": true}
+  ],
+  "output_layout": "mirror"
+}

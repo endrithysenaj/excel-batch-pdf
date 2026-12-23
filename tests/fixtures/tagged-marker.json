@@ -1,0 +1,41 @@
+{
+  "cell_updates": [
+    {
+      "cell": "B2",
+      "append": " - Updated"
+    },
+    {
+      "cell": "B4",
+      "append": " / Reviewed"
+    }
+  ],
+  "pdf_filename": {
+    "mode": "workbook_sheet",
+    "insert_after": [
+      "(%)_",
+      "Export Project Summary_"
+    ],
+    "sheet_separator": " _",
+    "tag_by_keyword": {
+      "(West)": "Site-West",
+      "(East)": "Site-East",
+      "(East Partner)": "Site-East"
+    }
+  },
+  "include_hidden_sheets": false,
+  "save_modified_workbooks": true,
+  "use_cached_formula_names": false,
+  "pdf_timeout_seconds": 180,
+  "resolve_merged_cells": true,
+  "included_sheet_markers": [
+    "(East)",
+    "(East Partner)",
+    "(West)"
+  ],
+  "font_check": "warn",
+  "pdf_export": {
+    "lossless_images": true,
+    "embed_standard_fonts": true,
+    "export_form_fields": false
+  }
+}

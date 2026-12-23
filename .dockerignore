@@ -1,0 +1,11 @@
+# Allow-list only the files needed to build the runtime image.
+**
+!Dockerfile
+!pyproject.toml
+!requirements.txt
+!README.md
+!LICENSE
+!excel_batch/
+!excel_batch/**
+**/__pycache__/
+**/*.py[cod]

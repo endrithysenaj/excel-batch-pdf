@@ -1,0 +1,12 @@
+include README.md LICENSE requirements.txt CHANGELOG.md CONTRIBUTING.md SECURITY.md TESTING.md
+include config.example.json Dockerfile compose.yaml .env.example .dockerignore .gitignore
+recursive-include docs *.md
+recursive-include examples *.py *.json *.md
+recursive-include schema *.json
+recursive-include tests *.py *.json
+prune input
+prune output
+prune fonts
+prune demo
+prune private
+global-exclude *.pyc *.pyo *.xlsx *.xlsm *.xls *.xlsb *.pdf *.ttf *.otf *.ttc *.zip *.log
