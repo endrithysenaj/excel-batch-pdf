@@ -348,14 +348,10 @@ See [SECURITY.md](SECURITY.md) for reporting and limitations.
 - [Configuration reference](docs/configuration.md)
 - [Architecture and design decisions](docs/architecture.md)
 - [Troubleshooting and PDF fidelity](docs/troubleshooting.md)
-- [Migration from v1.0.x](docs/migration.md)
 - [Use-case recipes and demo instructions](examples/README.md)
 - [Testing](TESTING.md)
 - [Contributing](CONTRIBUTING.md)
 - [Changelog](CHANGELOG.md)
-- [Roadmap](docs/roadmap.md)
-- [Maintainer publishing checklist](docs/publishing.md)
-- [Portfolio project outline](docs/portfolio.md)
 
 For contributors, install the development extras and run the test suite:
 
